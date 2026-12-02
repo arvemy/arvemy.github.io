@@ -41,6 +41,7 @@ const ui = t(lang);
       url={p.url}
       tagline={ui.projects[p.slug].tagline}
       tech={ui.projects[p.slug].tech}
+      newTab={ui.newTab}
     />
   ))}
 </Section>
@@ -55,7 +56,9 @@ const ui = t(lang);
         rel="noreferrer"
       >
         <GithubIcon width={14} height={14} fill="currentColor" />
+        <span class="sr-only">{ui.contact.github}: </span>
         {profile.githubLabel}
+        <span class="sr-only">{ui.newTab}</span>
       </a>
     </li>
     <li>
@@ -66,7 +69,9 @@ const ui = t(lang);
         rel="noreferrer"
       >
         <LinkedinIcon width={14} fill="currentColor" />
+        <span class="sr-only">{ui.contact.linkedin}: </span>
         {profile.linkedinLabel}
+        <span class="sr-only">{ui.newTab}</span>
       </a>
     </li>
   </ul>

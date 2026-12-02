@@ -6,24 +6,29 @@ interface Props {
   url: string;
   tagline: string;
   tech: string;
+  /** Screen-reader hint for target="_blank" */
+  newTab: string;
 }
-const { name, url, tagline, tech } = Astro.props;
+const { name, url, tagline, tech, newTab } = Astro.props;
 ---
 
 <article>
-  <a
-    href={url}
-    class="group inline-flex items-center gap-1 text-title font-medium underline-offset-4 decoration-1 hover:underline"
-    target="_blank"
-    rel="noreferrer"
-  >
-    {name}
-    <ArrowUpRight
-      size={14}
-      stroke-width={1.75}
-      class="opacity-60 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100"
-    />
-  </a>
+  <h3>
+    <a
+      href={url}
+      class="group inline-flex items-center gap-1 text-title font-medium underline-offset-4 decoration-1 hover:underline"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {name}
+      <span class="sr-only">{newTab}</span>
+      <ArrowUpRight
+        size={14}
+        stroke-width={1.75}
+        class="opacity-60 transition-[opacity,translate] duration-150 ease-out group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100"
+      />
+    </a>
+  </h3>
   <p
     class="mt-1 text-body leading-6 sm:leading-7 text-pretty text-neutral-700 dark:text-neutral-300"
   >
