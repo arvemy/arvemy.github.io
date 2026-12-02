@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -12,28 +13,28 @@
 
 /* Type scale: body copy, titles (project/timeline), and UI labels */
 @utility text-body {
-  font-size: 0.97rem;
+  font-size: 1rem;
   @variant sm {
-    font-size: 1.02rem;
+    font-size: 1.0625rem;
   }
 }
 
 @utility text-title {
-  font-size: 0.95rem;
+  font-size: 1rem;
   @variant sm {
-    font-size: 1rem;
+    font-size: 1.0625rem;
   }
 }
 
 @utility text-label {
   font-size: 0.875rem;
   @variant sm {
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
   }
 }
 
 html {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   /* Follow the chosen theme, not the OS, for scrollbars and overscroll canvas */
   color-scheme: light;
   -webkit-tap-highlight-color: transparent;
@@ -46,7 +47,6 @@ html.dark {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
-    types: navigate;
   }
 }
 
@@ -54,30 +54,6 @@ html.dark {
 ::view-transition-new(root) {
   animation-duration: 220ms;
   animation-timing-function: ease;
-}
-
-/* Page navigations swap the text; blur bridges the two overlapping
-   snapshots. Theme toggles keep the plain crossfade (same text). */
-html:active-view-transition-type(navigate)::view-transition-old(root) {
-  animation-name: vt-blur-out;
-}
-
-html:active-view-transition-type(navigate)::view-transition-new(root) {
-  animation-name: vt-blur-in;
-}
-
-@keyframes vt-blur-out {
-  to {
-    opacity: 0;
-    filter: blur(2px);
-  }
-}
-
-@keyframes vt-blur-in {
-  from {
-    opacity: 0;
-    filter: blur(2px);
-  }
 }
 
 /* First-load entrance: one beat per block, non-uniform stagger */
