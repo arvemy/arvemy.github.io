@@ -47,6 +47,7 @@ export const ui = {
       },
     },
     contact: { github: "GitHub", linkedin: "LinkedIn" },
+    newTab: "(opens in a new tab)",
     switchLang: { label: "TR", aria: "TR — Türkçe versiyona geç" },
     themeAria: "Toggle theme",
     notFound: {
@@ -100,6 +101,7 @@ export const ui = {
       },
     },
     contact: { github: "GitHub", linkedin: "LinkedIn" },
+    newTab: "(yeni sekmede açılır)",
     switchLang: { label: "EN", aria: "EN — Switch to English" },
     themeAria: "Temayı değiştir",
     notFound: {

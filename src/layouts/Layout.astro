@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import Nav from "../components/Nav.astro";
+import { profile } from "../data/profile";
 import type { Lang } from "../i18n/ui";
 import { t } from "../i18n/utils";
 
@@ -20,6 +21,17 @@ const turkishUrl = new URL("/tr/", site);
 const ogLocale = lang === "tr" ? "tr_TR" : "en_US";
 const alternateOgLocale = lang === "tr" ? "en_US" : "tr_TR";
 const ogImageUrl = new URL(ui.meta.ogImage, site);
+// Person schema mirrors what the page renders (name, role, location, profiles)
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: canonicalUrl.href,
+  jobTitle: ui.hero.tagline.replace(/\.$/, ""),
+  address: { "@type": "PostalAddress", addressLocality: "İzmir", addressCountry: "TR" },
+  sameAs: [profile.github, profile.linkedin],
+};
+const personLdJson = JSON.stringify(personLd).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -29,6 +41,7 @@ const ogImageUrl = new URL(ui.meta.ogImage, site);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="/favicon.ico">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="sitemap" href="/sitemap-index.xml">
     <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-jetbrains-mono" />
@@ -36,17 +49,22 @@ const ogImageUrl = new URL(ui.meta.ogImage, site);
     <meta name="description" content={ui.meta.description}>
     <meta name="generator" content={Astro.generator}>
     {noindex && <meta name="robots" content="noindex">}
-    <link rel="canonical" href={canonicalUrl.href}>
-    <link rel="alternate" hreflang="en" href={englishUrl.href}>
-    <link rel="alternate" hreflang="tr" href={turkishUrl.href}>
-    <link rel="alternate" hreflang="x-default" href={englishUrl.href}>
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalUrl.href}>
+        <link rel="alternate" hreflang="en" href={englishUrl.href}>
+        <link rel="alternate" hreflang="tr" href={turkishUrl.href}>
+        <link rel="alternate" hreflang="x-default" href={englishUrl.href}>
+        <meta property="og:url" content={canonicalUrl.href}>
+        <script type="application/ld+json" set:html={personLdJson} />
+      </>
+    )}
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Arda Korkmaz">
-    <meta property="og:title" content={ui.meta.title}>
+    <meta property="og:title" content={title}>
     <meta property="og:description" content={ui.meta.description}>
-    <meta property="og:url" content={canonicalUrl.href}>
     <meta property="og:locale" content={ogLocale}>
     <meta property="og:locale:alternate" content={alternateOgLocale}>
     <meta property="og:image" content={ogImageUrl.href}>
@@ -54,7 +72,7 @@ const ogImageUrl = new URL(ui.meta.ogImage, site);
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content={ui.meta.ogImageAlt}>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content={ui.meta.title}>
+    <meta name="twitter:title" content={title}>
     <meta name="twitter:description" content={ui.meta.description}>
     <meta name="twitter:image" content={ogImageUrl.href}>
     <meta name="twitter:image:alt" content={ui.meta.ogImageAlt}>
@@ -81,14 +99,16 @@ const ogImageUrl = new URL(ui.meta.ogImage, site);
     </script>
   </head>
   <body class="antialiased bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
-    <main class="mx-auto max-w-2xl px-6 py-8 sm:py-10">
+    <div class="mx-auto max-w-2xl px-6 py-8 sm:py-10">
       <Nav lang={lang} />
-      <slot />
+      <main>
+        <slot />
+      </main>
       <footer
         class="mt-10 pt-4 border-t border-neutral-200 text-xs leading-5 text-neutral-500 sm:text-sm dark:border-neutral-900 dark:text-neutral-400"
       >
         © {new Date().getFullYear()} Arda Korkmaz
       </footer>
-    </main>
+    </div>
   </body>
 </html>
