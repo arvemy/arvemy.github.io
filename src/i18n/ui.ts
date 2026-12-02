@@ -24,12 +24,12 @@ export const ui = {
       "Computer engineering graduate of Yaşar University. Drinking coffee and developing side projects in my spare time.",
     timeline: [
       {
-        date: "Sep 2021 - Jun 2026",
+        date: "Sep 2021 – Jun 2026",
         title: "Yaşar University",
         sub: "B.S. Computer Engineering",
       },
       {
-        date: "Aug 2025 - Sep 2025",
+        date: "Aug 2025 – Sep 2025",
         title: "İzmir Institute of Technology (İYTE)",
         sub: "Computer Engineering Intern",
       },
@@ -47,7 +47,7 @@ export const ui = {
       },
     },
     contact: { github: "GitHub", linkedin: "LinkedIn" },
-    switchLang: { label: "TR", aria: "Türkçe versiyona geç" },
+    switchLang: { label: "TR", aria: "TR — Türkçe versiyona geç" },
     themeAria: "Toggle theme",
     notFound: {
       title: "Page not found",
@@ -77,12 +77,12 @@ export const ui = {
       "Yaşar Üniversitesi Bilgisayar Mühendisliği mezunuyum. Boş zamanlarımda kahve içip yan projeler geliştiriyorum.",
     timeline: [
       {
-        date: "Eyl 2021 - Haz 2026",
+        date: "Eyl 2021 – Haz 2026",
         title: "Yaşar Üniversitesi",
         sub: "Bilgisayar Mühendisliği Lisans",
       },
       {
-        date: "Ağu 2025 - Eyl 2025",
+        date: "Ağu 2025 – Eyl 2025",
         title: "İYTE",
         sub: "Bilgisayar Mühendisliği Stajyeri",
       },
@@ -100,7 +100,7 @@ export const ui = {
       },
     },
     contact: { github: "GitHub", linkedin: "LinkedIn" },
-    switchLang: { label: "EN", aria: "Switch to English" },
+    switchLang: { label: "EN", aria: "EN — Switch to English" },
     themeAria: "Temayı değiştir",
     notFound: {
       title: "Sayfa bulunamadı",

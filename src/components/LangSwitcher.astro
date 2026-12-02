@@ -15,7 +15,9 @@ const ui = t(lang);
 
 <a
   href={href}
-  class="inline-flex items-center gap-1.5 text-sm leading-6 hover:underline sm:text-[0.95rem]"
+  hreflang={target}
+  lang={target}
+  class="inline-flex items-center gap-1.5 text-label leading-6 underline-offset-4 decoration-1 hover:underline"
   aria-label={ui.switchLang.aria}
 >
   <Languages size={16} stroke-width={1.75} />

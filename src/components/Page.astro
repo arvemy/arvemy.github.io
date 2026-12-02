@@ -16,19 +16,17 @@ const ui = t(lang);
 ---
 
 <header>
-  <h1 class="text-xl font-semibold sm:text-2xl">{profile.name}</h1>
-  <p
-    class="mt-1.5 text-[0.97rem] leading-6 text-neutral-700 sm:text-[1.02rem] dark:text-neutral-300"
-  >
+  <h1 class="text-xl font-semibold text-balance sm:text-2xl">{profile.name}</h1>
+  <p class="mt-1.5 text-body leading-6 text-pretty text-neutral-700 dark:text-neutral-300">
     {ui.hero.tagline}
   </p>
-  <p class="text-sm leading-5 text-neutral-500 sm:text-[0.95rem] dark:text-neutral-400">
+  <p class="text-label leading-5 text-neutral-500 dark:text-neutral-400">
     {ui.hero.location}
   </p>
 </header>
 
 <Section title={ui.sections.about}>
-  <p class="text-[0.97rem] leading-6 text-neutral-700 sm:text-[1.02rem] dark:text-neutral-300">
+  <p class="text-body leading-6 text-pretty text-neutral-700 dark:text-neutral-300">
     {ui.about}
   </p>
   <Timeline entries={ui.timeline} />
@@ -46,11 +44,11 @@ const ui = t(lang);
 </Section>
 
 <Section title={ui.sections.contact}>
-  <ul class="space-y-1 text-[0.93rem] leading-6 sm:text-[0.98rem]">
+  <ul class="space-y-1 text-body leading-6">
     <li>
       <a
         href={profile.github}
-        class="inline-flex items-center gap-2 hover:underline"
+        class="inline-flex items-center gap-2 underline-offset-4 decoration-1 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
@@ -61,7 +59,7 @@ const ui = t(lang);
     <li>
       <a
         href={profile.linkedin}
-        class="inline-flex items-center gap-2 hover:underline"
+        class="inline-flex items-center gap-2 underline-offset-4 decoration-1 hover:underline"
         target="_blank"
         rel="noreferrer"
       >
