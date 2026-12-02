@@ -6,9 +6,37 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+/* Type scale: body copy, titles (project/timeline), and UI labels */
+@utility text-body {
+  font-size: 0.97rem;
+  @variant sm {
+    font-size: 1.02rem;
+  }
+}
+
+@utility text-title {
+  font-size: 0.95rem;
+  @variant sm {
+    font-size: 1rem;
+  }
+}
+
+@utility text-label {
+  font-size: 0.875rem;
+  @variant sm {
+    font-size: 0.95rem;
+  }
+}
+
 html {
   font-family: var(--font-mono);
-  color-scheme: light dark;
+  /* Follow the chosen theme, not the OS, for scrollbars and overscroll canvas */
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -21,12 +49,4 @@ html {
 ::view-transition-new(root) {
   animation-duration: 220ms;
   animation-timing-function: ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 1ms;
-    transition-duration: 1ms;
-  }
 }

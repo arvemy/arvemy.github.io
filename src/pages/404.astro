@@ -17,13 +17,13 @@ const ui = t("en");
     const strings = t(lang).notFound;
     return (
       <section lang={lang} class="mt-8">
-        <h2 class="text-[0.97rem] font-medium sm:text-[1.02rem]">{strings.title}</h2>
-        <p class="mt-1 text-[0.97rem] leading-6 text-neutral-700 sm:text-[1.02rem] dark:text-neutral-300">
+        <h2 class="text-body font-medium">{strings.title}</h2>
+        <p class="mt-1 text-body leading-6 text-pretty text-neutral-700 dark:text-neutral-300">
           {strings.message}
         </p>
         <a
           href={getRelativeLocaleUrl(lang, "/")}
-          class="mt-1 inline-block text-sm leading-6 hover:underline sm:text-[0.95rem]"
+          class="mt-1 inline-block text-label leading-6 underline-offset-4 decoration-1 hover:underline"
         >
           {strings.back}
         </a>

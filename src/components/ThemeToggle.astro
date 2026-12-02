@@ -13,7 +13,7 @@ const ui = t(lang);
 <button
   type="button"
   data-theme-toggle
-  class="inline-flex items-center justify-center rounded p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+  class="relative inline-flex items-center justify-center rounded p-1.5 transition-[scale,background-color] duration-150 ease-out after:absolute after:-inset-2 hover:bg-neutral-100 active:scale-95 dark:hover:bg-neutral-900"
   aria-label={ui.themeAria}
 >
   <Sun size={16} stroke-width={1.75} class="block dark:hidden" />
