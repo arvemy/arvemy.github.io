@@ -16,8 +16,10 @@ const ui = t(lang);
 ---
 
 <header data-enter>
-  <h1 class="text-xl font-semibold text-balance sm:text-2xl">{profile.name}</h1>
-  <p class="mt-1.5 text-body leading-6 text-pretty text-neutral-700 dark:text-neutral-300">
+  <h1 class="text-xl font-semibold tracking-[-0.02em] text-balance sm:text-2xl">{profile.name}</h1>
+  <p
+    class="mt-1.5 text-body leading-6 sm:leading-7 text-pretty text-neutral-700 dark:text-neutral-300"
+  >
     {ui.hero.tagline}
   </p>
   <p class="text-label leading-5 text-neutral-500 dark:text-neutral-400">
@@ -26,7 +28,7 @@ const ui = t(lang);
 </header>
 
 <Section title={ui.sections.about} enterDelay={50}>
-  <p class="text-body leading-6 text-pretty text-neutral-700 dark:text-neutral-300">
+  <p class="text-body leading-6 sm:leading-7 text-pretty text-neutral-700 dark:text-neutral-300">
     {ui.about}
   </p>
   <Timeline entries={ui.timeline} />
@@ -44,7 +46,7 @@ const ui = t(lang);
 </Section>
 
 <Section title={ui.sections.contact} enterDelay={120}>
-  <ul class="space-y-1 text-body leading-6">
+  <ul class="space-y-1 text-body leading-6 sm:leading-7">
     <li>
       <a
         href={profile.github}
