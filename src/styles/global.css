@@ -6,6 +6,10 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 /* Type scale: body copy, titles (project/timeline), and UI labels */
 @utility text-body {
   font-size: 0.97rem;
@@ -42,6 +46,7 @@ html.dark {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+    types: navigate;
   }
 }
 
@@ -49,4 +54,56 @@ html.dark {
 ::view-transition-new(root) {
   animation-duration: 220ms;
   animation-timing-function: ease;
+}
+
+/* Page navigations swap the text; blur bridges the two overlapping
+   snapshots. Theme toggles keep the plain crossfade (same text). */
+html:active-view-transition-type(navigate)::view-transition-old(root) {
+  animation-name: vt-blur-out;
+}
+
+html:active-view-transition-type(navigate)::view-transition-new(root) {
+  animation-name: vt-blur-in;
+}
+
+@keyframes vt-blur-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes vt-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+/* First-load entrance: one beat per block, non-uniform stagger */
+[data-enter] {
+  animation: enter 300ms var(--ease-out) var(--enter-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    animation: enter-fade 200ms ease var(--enter-delay, 0ms) both;
+  }
+}
+
+html[data-vt] [data-enter] {
+  animation: none;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
 }
