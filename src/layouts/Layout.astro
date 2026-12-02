@@ -71,6 +71,11 @@ const ogImageUrl = new URL(ui.meta.ogImage, site);
           }
         }
       } catch {}
+      // Pages reached through a cross-document view transition skip the
+      // first-load entrance, so the crossfade isn't doubled with movement
+      window.addEventListener("pagereveal", (event) => {
+        if (event.viewTransition) document.documentElement.dataset.vt = "";
+      });
     })();
     </script>
   </head>

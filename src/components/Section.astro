@@ -1,11 +1,18 @@
 ---
 interface Props {
   title: string;
+  /** Opt into the first-load entrance, delayed by this many ms */
+  enterDelay?: number;
 }
-const { title } = Astro.props;
+const { title, enterDelay } = Astro.props;
+const entering = enterDelay !== undefined;
 ---
 
-<section class="mt-8">
+<section
+  class="mt-8"
+  data-enter={entering ? "" : undefined}
+  style={entering ? `--enter-delay: ${enterDelay}ms` : undefined}
+>
   <h2
     class="mb-3 text-xs uppercase tracking-wider text-neutral-500 sm:text-sm dark:text-neutral-400"
   >
